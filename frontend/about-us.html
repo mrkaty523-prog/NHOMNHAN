@@ -5,82 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Đội Ngũ — AUTOSTORE</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
-        /* Thêm style cho sự kiện click */
-        .member-name-clickable {
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            padding: 5px 10px;
-            border-radius: 5px;
-            display: inline-block;
-        }
-        .member-name-clickable:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-        .member-name-clickable:active {
-            transform: translateY(0);
-        }
-        .member-name-clickable::after {
-            content: "📋";
-            margin-left: 8px;
-            font-size: 14px;
-            opacity: 0.6;
-        }
-        .member-name-clickable:hover::after {
-            content: "👆";
-        }
-
-        @keyframes highlightMember {
-            0% { background-color: transparent; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-            50% { background-color: rgba(232, 64, 10, 0.15); box-shadow: 0 15px 40px rgba(232, 64, 10, 0.25); transform: scale(1.02); }
-            100% { background-color: transparent; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transform: scale(1); }
-        }
-        .highlight-animation {
-            animation: highlightMember 1.8s ease;
-        }
-
         /* Breadcrumb */
         .breadcrumb {
-            background: var(--steel);
+            background: var(--light);
             padding: 14px 0;
-            border-bottom: 1px solid var(--border);
-            width: 100%;
+            border-bottom: 1px solid #eee;
+            margin-top: 68px;
         }
-        .breadcrumb-container {
-            max-width: 1400px;
+        .breadcrumb .container {
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 0 40px;
+            padding: 0 24px;
             display: flex;
             align-items: center;
             gap: 8px;
             font-size: 14px;
+            color: var(--gray);
         }
-        .breadcrumb-container a {
-            color: var(--silver);
-            text-decoration: none;
-            transition: color 0.2s;
+        .breadcrumb a {
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
         }
-        .breadcrumb-container a:hover { color: var(--ember); }
-        .breadcrumb-container span { color: var(--silver); }
-        .breadcrumb-container .current { color: var(--platinum); font-weight: 500; }
+        .breadcrumb a:hover { color: var(--primary); }
+        .breadcrumb .current { color: var(--primary); font-weight: 600; }
 
-        /* Members section */
+        /* Members */
         .members-section {
             max-width: 1200px;
             margin: 40px auto;
             padding: 0 24px;
         }
         .members-section .section-title {
-            font-family: var(--font-display);
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 26px;
             font-weight: 700;
-            color: var(--platinum);
+            color: var(--dark);
             text-align: center;
             margin-bottom: 36px;
             letter-spacing: 0.06em;
@@ -92,11 +56,10 @@
             gap: 28px;
         }
 
-        /* Card thành viên kiểu mới */
         .member-card-compact {
-            background: var(--steel);
-            border: 1px solid var(--border);
-            border-radius: 16px;
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: var(--radius);
             padding: 28px 22px 22px;
             text-align: center;
             transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
@@ -105,21 +68,23 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            cursor: default;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
         }
         .member-card-compact:hover {
             transform: translateY(-8px) scale(1.01);
-            border-color: var(--ember);
-            box-shadow: 0 16px 48px rgba(232, 64, 10, 0.18);
+            border-color: var(--primary);
+            box-shadow: 0 16px 48px rgba(255,107,0,0.18);
         }
         .member-card-compact .member-avatar {
             width: 100px;
             height: 100px;
             border-radius: 50%;
             overflow: hidden;
-            border: 3px solid var(--ember);
+            border: 3px solid var(--primary);
             flex-shrink: 0;
             margin-bottom: 14px;
-            background: var(--iron);
+            background: var(--light);
         }
         .member-card-compact .member-avatar img {
             width: 100%;
@@ -128,13 +93,33 @@
             display: block;
         }
         .member-card-compact .member-name {
-            font-family: var(--font-display);
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 20px;
             font-weight: 700;
-            color: var(--platinum);
+            color: var(--dark);
             margin-bottom: 6px;
             letter-spacing: 0.03em;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            display: inline-block;
         }
+        .member-card-compact .member-name:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .member-card-compact .member-name::after {
+            content: "📋";
+            margin-left: 8px;
+            font-size: 14px;
+            opacity: 0.6;
+        }
+        .member-card-compact .member-name:hover::after {
+            content: "👆";
+        }
+
         .member-card-compact .member-tags {
             display: flex;
             flex-wrap: wrap;
@@ -146,40 +131,40 @@
             font-size: 12px;
             padding: 4px 12px;
             border-radius: 20px;
-            background: var(--iron);
-            color: var(--chrome);
-            border: 1px solid var(--border);
+            background: var(--light);
+            color: var(--dark-light);
+            border: 1px solid #ddd;
             font-weight: 500;
             letter-spacing: 0.02em;
         }
         .member-card-compact .member-tags .tag.leader {
-            background: rgba(232, 64, 10, 0.2);
-            color: var(--ember);
-            border-color: var(--ember);
+            background: rgba(255,107,0,0.15);
+            color: var(--primary);
+            border-color: var(--primary);
         }
         .member-card-compact .member-tags .tag.backend {
-            background: rgba(102, 126, 234, 0.2);
-            color: #8899ff;
+            background: rgba(102,126,234,0.15);
+            color: #667eea;
             border-color: #667eea;
         }
         .member-card-compact .member-tags .tag.database {
-            background: rgba(76, 175, 80, 0.2);
-            color: #66bb6a;
+            background: rgba(76,175,80,0.15);
+            color: #4CAF50;
             border-color: #4CAF50;
         }
         .member-card-compact .member-tags .tag.design {
-            background: rgba(255, 152, 0, 0.2);
-            color: #ffb74d;
+            background: rgba(255,152,0,0.15);
+            color: #ff9800;
             border-color: #ff9800;
         }
         .member-card-compact .member-tags .tag.photo {
-            background: rgba(156, 39, 176, 0.2);
-            color: #ce93d8;
+            background: rgba(156,39,176,0.15);
+            color: #9c27b0;
             border-color: #9c27b0;
         }
         .member-card-compact .member-tags .tag.content {
-            background: rgba(0, 188, 212, 0.2);
-            color: #4dd0e1;
+            background: rgba(0,188,212,0.15);
+            color: #00bcd4;
             border-color: #00bcd4;
         }
 
@@ -191,7 +176,7 @@
             margin-bottom: 14px;
         }
         .member-contact a {
-            color: var(--silver);
+            color: var(--gray);
             font-size: 13px;
             text-decoration: none;
             transition: color 0.2s;
@@ -201,21 +186,21 @@
             justify-content: center;
         }
         .member-contact a:hover {
-            color: var(--ember);
+            color: var(--primary);
         }
 
         .member-work {
             width: 100%;
             text-align: left;
-            background: var(--obsidian);
+            background: var(--light);
             border-radius: 10px;
             padding: 14px 16px;
             margin-bottom: 12px;
-            border: 1px solid var(--border);
+            border: 1px solid #eee;
         }
         .member-work strong {
             font-size: 13px;
-            color: var(--platinum);
+            color: var(--dark);
             display: block;
             margin-bottom: 6px;
             letter-spacing: 0.06em;
@@ -229,7 +214,7 @@
         }
         .member-work ul li {
             font-size: 13px;
-            color: var(--chrome);
+            color: var(--dark-light);
             padding: 3px 0 3px 18px;
             position: relative;
             line-height: 1.5;
@@ -238,23 +223,31 @@
             content: "▹";
             position: absolute;
             left: 0;
-            color: var(--ember);
+            color: var(--primary);
             font-weight: 700;
         }
 
         .member-quote {
             font-size: 13px;
             font-style: italic;
-            color: var(--silver);
+            color: var(--gray);
             padding: 8px 12px;
-            border-left: 2px solid var(--ember);
+            border-left: 2px solid var(--primary);
             text-align: left;
             width: 100%;
             margin: 0;
             line-height: 1.5;
         }
 
-        /* Responsive */
+        @keyframes highlightMember {
+            0% { background-color: transparent; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+            50% { background-color: rgba(255,107,0,0.12); box-shadow: 0 15px 40px rgba(255,107,0,0.2); transform: scale(1.02); }
+            100% { background-color: transparent; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transform: scale(1); }
+        }
+        .highlight-animation {
+            animation: highlightMember 1.8s ease;
+        }
+
         @media (max-width: 992px) {
             .members-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -273,61 +266,74 @@
             .member-card-compact {
                 padding: 20px 16px;
             }
-            .breadcrumb-container {
+            .breadcrumb .container {
                 padding: 0 16px;
             }
         }
     </style>
 </head>
 <body>
-<div id="wrapper">
-    <!-- Header giống trang chủ -->
-    <div id="header"> 
-        <a href="index.html" class="logo"> 
-            <img src="./ảnh/LOGO.png" alt="Logo AutoStore" width="150" height="100"> 
-        </a>
-        
-        <div id="menu">
-            <div class="item">
-                <a href="index.html">Trang Chủ</a>
-            </div>
-            <div class="item">
-                <a href="about-us.html">Giới thiệu</a>
-            </div>
-            <div class="item">
+
+    <!-- ===== HEADER (GIỐNG INDEX) ===== -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <i class="fas fa-motorcycle"></i> 3THK<span>BANXE</span>
+            </a>
+
+            <nav class="nav-menu">
+                <a href="index.html">Trang chủ</a>
+                <a href="index.html#products">Xe</a>
+                <a href="about-us.html" class="active">Về chúng tôi</a>
                 <a href="#footer">Liên hệ</a>
-            </div>
-        </div>
+            </nav>
 
-        <div id="actions">
-            <div class="item" style="position: relative;" id="user-profile-container">
-                <div id="user-profile" style="display: none;">
-                    <img id="user-avatar" src="" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%;">
+            <div class="header-actions">
+                <div class="user-wrap" id="userWrap">
+                    <div class="user-avatar" id="userAvatarBtn">
+                        <img id="userAvatarImg" src="" alt="avatar" style="display:none;" />
+                        <i class="fas fa-user-circle" id="userIcon"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-item" id="dropdownUsername"><i class="fas fa-user"></i> <span></span></div>
+                        <div class="dropdown-divider"></div>
+                        <a href="sop.html" class="dropdown-item"><i class="fas fa-shopping-cart"></i> Giỏ hàng</a>
+                        <a href="orders.html" class="dropdown-item"><i class="fas fa-history"></i> Đơn hàng</a>
+                        <a href="#" class="dropdown-item" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                    </div>
                 </div>
-                <a href="login.html" id="login-btn" title="Đăng nhập">
-                    <i class="fas fa-user-circle"></i>
+                <a href="login.html" id="loginBtn" class="btn-login"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+                <a href="sop.html" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
                 </a>
             </div>
-            
-            <div class="item" style="position: relative;">
-                <a href="sop.html" id="cart-btn" title="Giỏ hàng">
-                    <i class="fas fa-shopping-cart"></i>
-                </a>
-                <span id="cart-badge">0</span>
-            </div>  
-        </div>
-    </div>
 
-    <!-- Breadcrumb -->
-    <div class="breadcrumb">
-        <div class="breadcrumb-container">
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
             <a href="index.html">Trang chủ</a>
-            <span>/</span>
+            <a href="index.html#products">Xe</a>
+            <a href="about-us.html">Về chúng tôi</a>
+            <a href="#footer">Liên hệ</a>
+            <hr />
+            <a href="login.html">Đăng nhập</a>
+            <a href="sop.html">Giỏ hàng</a>
+        </div>
+    </header>
+
+    <!-- ===== BREADCRUMB ===== -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html">Trang chủ</a>
+            <i class="fas fa-chevron-right" style="font-size:10px;color:#ccc;"></i>
             <span class="current">Giới thiệu thành viên</span>
         </div>
     </div>
 
-    <!-- Nội dung chính: Thành viên -->
+    <!-- ===== NỘI DUNG ===== -->
     <div class="members-section">
         <h2 class="section-title">🌟 GIỚI THIỆU THÀNH VIÊN</h2>
         <div class="members-grid">
@@ -337,7 +343,7 @@
                 <div class="member-avatar">
                     <img src="./ảnh/cvđ.jpg" alt="Cao Văn Điệp" onerror="this.src='./ảnh/default-avatar.jpg'">
                 </div>
-                <h3 class="member-name member-name-clickable">Cao Văn Điệp</h3>
+                <h3 class="member-name">Cao Văn Điệp</h3>
                 <div class="member-tags">
                     <span class="tag design">🎨 Thiết kế form login/logout</span>
                 </div>
@@ -363,7 +369,7 @@
                 <div class="member-avatar">
                     <img src="./ảnh/nnxy.jpg" alt="Ngô Nguyễn Xuân Ý" onerror="this.src='./ảnh/default-avatar.jpg'">
                 </div>
-                <h3 class="member-name member-name-clickable">Ngô Nguyễn Xuân Ý</h3>
+                <h3 class="member-name">Ngô Nguyễn Xuân Ý</h3>
                 <div class="member-tags">
                     <span class="tag leader">👑 Nhóm trưởng</span>
                     <span class="tag backend">⚙️ Backend</span>
@@ -391,7 +397,7 @@
                 <div class="member-avatar">
                     <img src="./ảnh/nnt2.jpg" alt="Nguyễn Ngọc Thiện" onerror="this.src='./ảnh/default-avatar.jpg'">
                 </div>
-                <h3 class="member-name member-name-clickable">Nguyễn Ngọc Thiện</h3>
+                <h3 class="member-name">Nguyễn Ngọc Thiện</h3>
                 <div class="member-tags">
                     <span class="tag design">🎨 Phối màu</span>
                     <span class="tag photo">🖼️ Xử lý ảnh</span>
@@ -417,198 +423,186 @@
         </div>
     </div>
 
-    <!-- Footer -->
+    <!-- ===== FOOTER (GIỐNG INDEX) ===== -->
     <footer id="footer">
-        <div class="box">
-            <div class="logo">
-                <img src="./ảnh/LOGO.png" alt="Logo" width="150" height="100">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="logo"><i class="fas fa-motorcycle"></i> 3THK<span>BANXE</span></a>
+                <p>Xe chất lượng – Giá tốt – Dịch vụ tận tâm</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
             </div>
-            <p>"Xe chất lượng - Giá tốt - Dịch vụ tận tâm"</p>
-            <p>⏰ Mở cửa: 7:00 - 22:00 hàng ngày</p>
-        </div>
-        <div class="box">
-            <h3>Liên kết nhanh</h3>
-            <ul class="quick-menu">
-                <div class="item">
-                    <a href="index.html">Trang chủ</a>
-                </div>
-                <div class="item">
-                   <a href="index.html#products">Xe</a>
-                </div>
-                <div class="item">
-                    <a href="about-us.html">Giới thiệu</a>
-                </div>
-                <div class="item">
-                    <a href="#footer">Liên hệ</a>
-                </div>
-                <div class="item">
-                    <a href="login.html">Đăng nhập</a>
-                </div>
-            </ul>
-        </div>
-        <div class="box">
-            <h3>Chính sách</h3>
-            <ul class="quick-menu">
-                <div class="item">
-                    <a href="#">Chính sách giao hàng</a>
-                </div>
-                <div class="item">
-                    <a href="#">Bảo mật thông tin</a>
-                </div>
-                <div class="item">
-                    <a href="#">Đổi trả & hoàn tiền</a>
-                </div>
-                <div class="item">
-                    <a href="#">Điều khoản sử dụng</a>
-                </div>
-            </ul>
-        </div>
-        <div class="box">
-            <h3>Đăng ký nhận tin</h3>
-            <p>Nhận ưu đãi 10% cho đơn hàng đầu tiên</p>
-            <form id="newsletter-form">
-                <input type="email" placeholder="Email của bạn" required>
-                <button type="submit">Đăng ký</button>
-            </form>
-            <div class="social-icons">
-                <a href="#"><i class="fab fa-facebook"></i></a>
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-tiktok"></i></a>
-                <a href="#"><i class="fab fa-youtube"></i></a>
+            <div class="footer-links">
+                <h4>Liên kết</h4>
+                <a href="index.html">Trang chủ</a>
+                <a href="index.html#products">Xe</a>
+                <a href="about-us.html">Về chúng tôi</a>
             </div>
+            <div class="footer-links">
+                <h4>Hỗ trợ</h4>
+                <a href="login.html">Đăng nhập</a>
+                <a href="orders.html">Đơn hàng</a>
+                <a href="sop.html">Giỏ hàng</a>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Nhận ưu đãi</h4>
+                <p>Đăng ký để nhận mã giảm 10%</p>
+                <form id="newsletterForm">
+                    <input type="email" placeholder="Email của bạn" required />
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">© 2026 3THKBANXE. Mã nguồn mở.</div>
         </div>
     </footer>
-</div>
 
-<!-- Scripts -->
-<script src="cart.js"></script>
-<script src="animations.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Cập nhật số lượng giỏ hàng
-        function updateCartCount() {
-            try {
-                const cart = JSON.parse(localStorage.getItem('cart')) || [];
-                const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 0), 0);
-                const cartBadge = document.getElementById('cart-badge');
-                if (cartBadge) {
-                    cartBadge.textContent = totalItems > 99 ? '99+' : totalItems;
-                    cartBadge.style.display = totalItems > 0 ? 'flex' : 'none';
-                }
-            } catch (error) {
-                console.error('Lỗi khi cập nhật giỏ hàng:', error);
-            }
-        }
-
-        // Kiểm tra đăng nhập
-        function checkLogin() {
-            const currentUser = localStorage.getItem('currentUser');
-            const userProfile = document.getElementById('user-profile');
-            const loginBtn = document.getElementById('login-btn');
-            if (currentUser && userProfile) {
-                try {
-                    const user = JSON.parse(currentUser);
-                    const userAvatar = document.getElementById('user-avatar');
-                    if (userAvatar && user.avatar) {
-                        userAvatar.src = user.avatar;
-                    }
-                    userProfile.style.display = 'block';
+    <!-- ===== SCRIPTS ===== -->
+    <script src="cart.js"></script>
+    <script src="animations.js"></script>
+    <script>
+        // Auth & UI (giống index)
+        const Auth = {
+            getUser: () => JSON.parse(localStorage.getItem('currentUser')),
+            isLoggedIn: () => !!localStorage.getItem('currentUser'),
+            logout: function() {
+                localStorage.removeItem('currentUser');
+                this.updateUI();
+                window.location.reload();
+            },
+            updateUI: function() {
+                const user = this.getUser();
+                const avatar = document.getElementById('userAvatarImg');
+                const icon = document.getElementById('userIcon');
+                const loginBtn = document.getElementById('loginBtn');
+                const dropdownUsername = document.querySelector('#dropdownUsername span');
+                if (user) {
+                    avatar.src = user.avatar || 'https://i.pravatar.cc/100?img=3';
+                    avatar.style.display = 'block';
+                    icon.style.display = 'none';
                     loginBtn.style.display = 'none';
-                } catch (error) {
-                    console.error('Lỗi khi xử lý thông tin đăng nhập:', error);
+                    if (dropdownUsername) dropdownUsername.textContent = user.username;
+                } else {
+                    avatar.style.display = 'none';
+                    icon.style.display = 'block';
+                    loginBtn.style.display = 'inline-flex';
                 }
             }
-        }
+        };
+        window.logoutUser = Auth.logout.bind(Auth);
 
-        // Xử lý click vào tên thành viên (highlight + scroll)
-        document.querySelectorAll('.member-name-clickable').forEach(nameEl => {
-            nameEl.addEventListener('click', function(e) {
+        document.addEventListener('DOMContentLoaded', function() {
+            Auth.updateUI();
+
+            // User dropdown
+            document.getElementById('userAvatarBtn')?.addEventListener('click', function(e) {
                 e.stopPropagation();
-                const card = this.closest('.member-card-compact');
-                if (card) {
+                const dd = document.getElementById('userDropdown');
+                dd.style.display = dd.style.display === 'block' ? 'none' : 'block';
+            });
+            document.addEventListener('click', function() {
+                document.getElementById('userDropdown').style.display = 'none';
+            });
+
+            // Mobile toggle
+            document.getElementById('mobileToggle')?.addEventListener('click', function() {
+                document.getElementById('mobileNav').classList.toggle('open');
+            });
+
+            // Newsletter
+            document.getElementById('newsletterForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Cảm ơn bạn đã đăng ký! Mã giảm 10% đã gửi đến email.');
+                this.reset();
+            });
+
+            // Cart badge
+            updateBadge();
+
+            // ===== XỬ LÝ CLICK THÀNH VIÊN =====
+            const membersGrid = document.querySelector('.members-grid');
+            if (membersGrid) {
+                membersGrid.addEventListener('click', function(e) {
+                    const nameEl = e.target.closest('.member-name');
+                    if (!nameEl) return;
+                    e.stopPropagation();
+                    e.preventDefault();
+
+                    const card = nameEl.closest('.member-card-compact');
+                    if (!card) return;
+
+                    document.querySelectorAll('.member-card-compact.highlight-animation')
+                        .forEach(el => el.classList.remove('highlight-animation'));
+
                     card.classList.add('highlight-animation');
                     card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    setTimeout(() => card.classList.remove('highlight-animation'), 2000);
-                }
-            });
+
+                    setTimeout(() => {
+                        card.classList.remove('highlight-animation');
+                    }, 2000);
+                });
+            }
+
+            // Xử lý param & localStorage
+            const urlParams = new URLSearchParams(window.location.search);
+            const memberParam = urlParams.get('member');
+            if (memberParam) {
+                setTimeout(() => {
+                    const el = document.getElementById(`member-${memberParam}`);
+                    if (el) {
+                        el.classList.add('highlight-animation');
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        setTimeout(() => el.classList.remove('highlight-animation'), 2000);
+                    }
+                }, 300);
+            }
+
+            const selectedMember = localStorage.getItem('selectedMember');
+            if (selectedMember && !memberParam) {
+                setTimeout(() => {
+                    const el = document.getElementById(`member-${selectedMember}`);
+                    if (el) {
+                        el.classList.add('highlight-animation');
+                        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        localStorage.removeItem('selectedMember');
+                        setTimeout(() => el.classList.remove('highlight-animation'), 2000);
+                    }
+                }, 300);
+            }
+
+            // Scroll to top
+            const topBtn = document.getElementById('scrollTopBtn');
+            if (topBtn) {
+                window.addEventListener('scroll', () => {
+                    topBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+                });
+                topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            }
         });
 
-        // Xử lý tham số URL ?member=...
-        const urlParams = new URLSearchParams(window.location.search);
-        const memberParam = urlParams.get('member');
-        if (memberParam) {
-            setTimeout(() => {
-                const el = document.getElementById(`member-${memberParam}`);
-                if (el) {
-                    el.classList.add('highlight-animation');
-                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    setTimeout(() => el.classList.remove('highlight-animation'), 2000);
+        function updateBadge() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                const total = cart.reduce((s, i) => s + (i.quantity || 0), 0);
+                const badge = document.getElementById('cartBadge');
+                if (badge) {
+                    badge.textContent = total > 99 ? '99+' : total;
+                    badge.style.display = total > 0 ? 'flex' : 'none';
                 }
-            }, 300);
+            } catch (e) {}
         }
+        window.updateBadge = updateBadge;
 
-        // Xử lý từ localStorage (khi chuyển từ index.html)
-        const selectedMember = localStorage.getItem('selectedMember');
-        if (selectedMember && !memberParam) {
-            setTimeout(() => {
-                const el = document.getElementById(`member-${selectedMember}`);
-                if (el) {
-                    el.classList.add('highlight-animation');
-                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    localStorage.removeItem('selectedMember');
-                    setTimeout(() => el.classList.remove('highlight-animation'), 2000);
-                }
-            }, 300);
-        }
+        // Hàm viewMemberDetail dùng từ index.html
+        window.viewMemberDetail = function(memberId) {
+            localStorage.setItem('selectedMember', memberId);
+            window.location.href = 'about-us.html?member=' + memberId;
+        };
+    </script>
 
-        // Newsletter form
-        const newsletterForm = document.getElementById('newsletter-form');
-        if (newsletterForm) {
-            newsletterForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const email = this.querySelector('input[type="email"]').value;
-                if (email) {
-                    alert(`Cảm ơn bạn đã đăng ký nhận tin với email: ${email}\nMã giảm giá 10% đã được gửi đến email của bạn!`);
-                    this.reset();
-                }
-            });
-        }
-
-        // Scroll to top button
-        const scrollBtn = document.querySelector('.scroll-to-top');
-        if (scrollBtn) {
-            window.addEventListener('scroll', function() {
-                scrollBtn.style.display = window.pageYOffset > 300 ? 'flex' : 'none';
-            });
-            scrollBtn.addEventListener('click', function() {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-            scrollBtn.style.display = 'none';
-        }
-
-        // Smooth scroll cho anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                const target = document.querySelector(targetId);
-                if (target) {
-                    e.preventDefault();
-                    window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
-                }
-            });
-        });
-
-        // Khởi tạo
-        updateCartCount();
-        checkLogin();
-    });
-
-    // Hàm xem chi tiết thành viên (gọi từ index.html)
-    function viewMemberDetail(memberId) {
-        localStorage.setItem('selectedMember', memberId);
-        window.location.href = 'about-us.html?member=' + memberId;
-    }
-</script>
 </body>
 </html>
