@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Urban Ride – Xe máy phong cách</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- ===== HEADER ===== -->
+        <header id="header">
+            <div class="container header-inner">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-motorcycle"></i> 3THK<span>BANXE</span>
+                </a>
+
+                <nav class="nav-menu">
+                    <a href="index.html" class="active">Trang chủ</a>
+                    <a href="#products">Xe</a>
+                    <a href="about-us.html">Về chúng tôi</a>
+                    <a href="#footer">Liên hệ</a>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="user-wrap" id="userWrap">
+                        <div class="user-avatar" id="userAvatarBtn">
+                            <img id="userAvatarImg" src="" alt="avatar" style="display:none;" />
+                            <i class="fas fa-user-circle" id="userIcon"></i>
+                        </div>
+                        <div class="user-dropdown" id="userDropdown">
+                            <div class="dropdown-item" id="dropdownUsername"><i class="fas fa-user"></i> <span></span></div>
+                            <div class="dropdown-divider"></div>
+                            <a href="sop.html" class="dropdown-item"><i class="fas fa-shopping-cart"></i> Giỏ hàng</a>
+                            <a href="orders.html" class="dropdown-item"><i class="fas fa-history"></i> Đơn hàng</a>
+                            <a href="#" class="dropdown-item" onclick="logoutUser()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                        </div>
+                    </div>
+                    <a href="login.html" id="loginBtn" class="btn-login"><i class="fas fa-sign-in-alt"></i> Đăng nhập</a>
+                    <a href="sop.html" class="cart-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-badge" id="cartBadge">0</span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu toggle -->
+                <button class="mobile-toggle" id="mobileToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <!-- Mobile nav -->
+            <div class="mobile-nav" id="mobileNav">
+                <a href="index.html">Trang chủ</a>
+                <a href="#products">Xe</a>
+                <a href="about-us.html">Về chúng tôi</a>
+                <a href="#footer">Liên hệ</a>
+                <hr />
+                <a href="login.html">Đăng nhập</a>
+                <a href="sop.html">Giỏ hàng</a>
+            </div>
+        </header>
+
+        <!-- ===== HERO BANNER ===== -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="container hero-inner">
+                    <div class="hero-text">
+                        <span class="hero-tag">#RideFree</span>
+                        <h1>Khám phá <br />cung đường <span>của bạn</span></h1>
+                        <p>Xe máy chính hãng, thiết kế đột phá, giá tốt nhất. Giao xe tận nơi trong 24h.</p>
+                        <div class="hero-actions">
+                            <a href="#products" class="btn-primary">Xem ngay <i class="fas fa-arrow-right"></i></a>
+                            <a href="about-us.html" class="btn-outline">Tìm hiểu thêm</a>
+                        </div>
+                    </div>
+                    <div class="hero-stats">
+                        <div><span>40+</span> Mẫu xe</div>
+                        <div><span>98%</span> Hài lòng</div>
+                        <div><span>24h</span> Giao xe</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-bg"></div>
+        </section>
+
+        <!-- ===== TÌM KIẾM NỔI BẬT ===== -->
+        <section class="search-section">
+            <div class="container search-inner">
+                <div class="search-box-wrap">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Tìm kiếm xe theo tên, hãng, loại..." onkeyup="searchProducts(event)" />
+                    <button onclick="performSearch()"><i class="fas fa-arrow-right"></i></button>
+                </div>
+                <div class="search-results" id="searchResults" style="display:none;">
+                    <p id="searchResultCount"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DANH MỤC ===== -->
+        <section class="categories-section" id="products">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Chọn dòng xe của bạn</h2>
+                    <p>Đa dạng mẫu mã, phù hợp mọi nhu cầu</p>
+                </div>
+                <div class="categories-grid">
+                    <div class="category-card active" onclick="filterProducts('all')">
+                        <i class="fas fa-motorcycle"></i>
+                        <span>Tất cả</span>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('manual')">
+                        <i class="fas fa-cog"></i>
+                        <span>Xe số</span>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('scooter')">
+                        <i class="fas fa-scooter"></i>
+                        <span>Tay ga</span>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('sport')">
+                        <i class="fas fa-flag-checkered"></i>
+                        <span>Thể thao</span>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('bigbike')">
+                        <i class="fas fa-bolt"></i>
+                        <span>PKL</span>
+                    </div>
+                    <div class="category-card" onclick="filterProducts('electric')">
+                        <i class="fas fa-plug"></i>
+                        <span>Xe điện</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SẢN PHẨM ===== -->
+        <section class="products-section">
+            <div class="container">
+                <div class="products-header">
+                    <div>
+                        <h3 id="categoryTitle">Tất cả xe</h3>
+                        <p class="category-desc" id="categoryDesc">Những mẫu xe nổi bật nhất</p>
+                    </div>
+                </div>
+                <div class="products-grid" id="productsGrid">
+                    <!-- JS render -->
+                </div>
+                <div class="pagination-wrap" id="paginationWrap">
+                    <!-- JS render -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== TEAM ===== -->
+        <section class="team-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Đội ngũ của chúng tôi</h2>
+                    <p>Những người đam mê xe máy</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card" onclick="viewMember('caodiep')">
+                        <img src="./ảnh/cvđ.jpg" alt="Cao Văn Điệp" />
+                        <h4>Cao Văn Điệp</h4>
+                        <p>Frontend & UX</p>
+                    </div>
+                    <div class="team-card" onclick="viewMember('ngoxy')">
+                        <img src="./ảnh/nnxy.jpg" alt="Ngô Nguyễn Xuân Ý" />
+                        <h4>Ngô Nguyễn Xuân Ý</h4>
+                        <p>Trưởng nhóm & Backend</p>
+                    </div>
+                    <div class="team-card" onclick="viewMember('ngocthien')">
+                        <img src="./ảnh/nnt2.jpg" alt="Nguyễn Ngọc Thiện" />
+                        <h4>Nguyễn Ngọc Thiện</h4>
+                        <p>Design & Content</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FOOTER ===== -->
+        <footer id="footer">
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo"><i class="fas fa-motorcycle"></i> Urban<span>Ride</span></a>
+                    <p>Xe chất lượng – Giá tốt – Dịch vụ tận tâm</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Liên kết</h4>
+                    <a href="index.html">Trang chủ</a>
+                    <a href="#products">Xe</a>
+                    <a href="about-us.html">Về chúng tôi</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Hỗ trợ</h4>
+                    <a href="login.html">Đăng nhập</a>
+                    <a href="orders.html">Đơn hàng</a>
+                    <a href="sop.html">Giỏ hàng</a>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Nhận ưu đãi</h4>
+                    <p>Đăng ký để nhận mã giảm 10%</p>
+                    <form id="newsletterForm">
+                        <input type="email" placeholder="Email của bạn" required />
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="container">© 2026 Urban Ride. Mã nguồn mở.</div>
+            </div>
+        </footer>
+
+        <!-- Scroll to top -->
+        <button class="scroll-top" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></button>
+    </div>
+
+    <script src="cart.js"></script>
+    <script src="main.js"></script>
+    <script src="animations.js"></script>
+    <script>
+        // Auth & UI
+        const Auth = {
+            getUser: () => JSON.parse(localStorage.getItem('currentUser')),
+            isLoggedIn: () => !!localStorage.getItem('currentUser'),
+            logout: function() {
+                localStorage.removeItem('currentUser');
+                this.updateUI();
+                window.location.reload();
+            },
+            updateUI: function() {
+                const user = this.getUser();
+                const avatar = document.getElementById('userAvatarImg');
+                const icon = document.getElementById('userIcon');
+                const loginBtn = document.getElementById('loginBtn');
+                const dropdownUsername = document.querySelector('#dropdownUsername span');
+                if (user) {
+                    avatar.src = user.avatar || 'https://i.pravatar.cc/100?img=3';
+                    avatar.style.display = 'block';
+                    icon.style.display = 'none';
+                    loginBtn.style.display = 'none';
+                    if (dropdownUsername) dropdownUsername.textContent = user.username;
+                } else {
+                    avatar.style.display = 'none';
+                    icon.style.display = 'block';
+                    loginBtn.style.display = 'inline-flex';
+                }
+            }
+        };
+        window.logoutUser = Auth.logout.bind(Auth);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            Auth.updateUI();
+            // User avatar dropdown toggle
+            document.getElementById('userAvatarBtn')?.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const dd = document.getElementById('userDropdown');
+                dd.style.display = dd.style.display === 'block' ? 'none' : 'block';
+            });
+            document.addEventListener('click', function() {
+                document.getElementById('userDropdown').style.display = 'none';
+            });
+            // Mobile toggle
+            document.getElementById('mobileToggle')?.addEventListener('click', function() {
+                document.getElementById('mobileNav').classList.toggle('open');
+            });
+            // Newsletter
+            document.getElementById('newsletterForm')?.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Cảm ơn bạn đã đăng ký! Mã giảm 10% đã gửi đến email.');
+                this.reset();
+            });
+            // Scroll top
+            const topBtn = document.getElementById('scrollTopBtn');
+            window.addEventListener('scroll', () => {
+                topBtn.style.display = window.scrollY > 400 ? 'flex' : 'none';
+            });
+            topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        });
+
+        function viewMember(id) {
+            localStorage.setItem('selectedMember', id);
+            window.location.href = 'about-us.html';
+        }
+        window.viewMember = viewMember;
+    </script>
+</body>
+</html>
